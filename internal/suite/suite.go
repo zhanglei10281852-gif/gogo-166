@@ -71,7 +71,9 @@ func (s *Suite) Count() int {
 // Analyses lists the rows of an isochron table. The caller is handed its own
 // copy, so filtering or reordering what it gets back cannot reach the suite.
 func (s *Suite) Analyses() []Analysis {
-	return s.analyses
+	out := make([]Analysis, len(s.analyses))
+	copy(out, s.analyses)
+	return out
 }
 
 // Steps lists the steps of a step-heating run, as the caller's own copy.
